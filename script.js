@@ -17,6 +17,12 @@ function checkLogin() {
     }
 }
 
+function redirectIfLoggedIn() {
+    if (localStorage.getItem("loggedIn") === "true") {
+        window.location.href = "index.html";
+    }
+}
+
 // Logout
 function logout() {
     localStorage.removeItem("loggedIn");
