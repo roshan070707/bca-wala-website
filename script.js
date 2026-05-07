@@ -1,35 +1,14 @@
-function login() {
-    let user = document.getElementById("username").value;
-    let pass = document.getElementById("password").value;
-
-    if (user === "admin" && pass === "1234") {
-        localStorage.setItem("loggedIn", "true");
-        window.location.href = "index.html";
-    } else {
-        alert("Invalid ID or Password");
-    }
-}
-
-// Protect pages
-function checkLogin() {
-    if (localStorage.getItem("loggedIn") !== "true") {
-        window.location.href = "login.html";
-    }
-}
-
-function redirectIfLoggedIn() {
-    if (localStorage.getItem("loggedIn") === "true") {
-        window.location.href = "index.html";
-    }
-}
-
-// Logout
-function logout() {
-    localStorage.removeItem("loggedIn");
-    window.location.href = "login.html";
-}
-
 // Scroll animations
+window.addEventListener('scroll', () => {
+    const elements = document.querySelectorAll('.feature-card, .testimonial');
+    elements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+        }
+    });
+});
 window.addEventListener('scroll', () => {
     const elements = document.querySelectorAll('.feature-card, .testimonial');
     elements.forEach(el => {
