@@ -35,8 +35,28 @@ window.addEventListener('scroll', () => {
     });
 });
 
-// Initialize animations
+// Hamburger menu toggle
 document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.getElementById('hamburger');
+    const nav = document.getElementById('nav-menu');
+    const navLinks = document.querySelectorAll('#nav-menu a');
+
+    if (hamburger && nav) {
+        hamburger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+    }
+
+    if (navLinks.length && nav) {
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                if (hamburger) hamburger.classList.remove('active');
+            });
+        });
+    }
+
     const elements = document.querySelectorAll('.feature-card, .testimonial');
     elements.forEach(el => {
         el.style.opacity = '0';
@@ -44,7 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
         el.style.transition = 'all 0.6s ease';
     });
 
-    // Particle effect
     initParticles();
 });
 
@@ -65,6 +84,13 @@ function initParticles() {
         });
     }
 
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
     function animate() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         particles.forEach(p => {
@@ -74,7 +100,7 @@ function initParticles() {
             if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(0, 255, 204, 0.5)';
+            ctx.fillStyle = 'rgba(0, 123, 255, 0.5)';
             ctx.fill();
         });
         requestAnimationFrame(animate);
